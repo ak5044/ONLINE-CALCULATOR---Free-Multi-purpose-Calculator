@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Online Calculator with multiple calculation modes. Basic, scientific, percentage and more calculators available.">
+    <meta name="keywords" content="calculator, online calculator, math calculator, scientific calculator, percentage calculator, free calculator">
+    <title>ONLINE CALCULATOR - Free Multi-purpose Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --background: #ffffff;
+            --text: #333333;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-dark {
+            --primary: #7209b7;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #4a4e69;
+            --dark: #f8f9fa;
+            --success: #4cc9f0;
+            --background: #212529;
+            --text: #f8f9fa;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        .theme-blue {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4895ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --background: #ffffff;
+            --text: #333333;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-green {
+            --primary: #2ecc71;
+            --secondary: #27ae60;
+            --accent: #f1c40f;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #3498db;
+            --background: #ffffff;
+            --text: #333333;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            animation: fadeIn 1s ease;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .theme-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 1rem 0;
+        }
+
+        .theme-btn {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 2px solid white;
+            cursor: pointer;
+            box-shadow: 0 2px 5px var(--shadow);
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-default {
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+        }
+
+        .theme-dark-btn {
+            background: linear-gradient(135deg, #7209b7, #3a0ca3);
+        }
+
+        .theme-blue-btn {
+            background: linear-gradient(135deg, #4361ee, #4895ef);
+        }
+
+        .theme-green-btn {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .calculator-container {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .calc-display {
+            background: var(--background);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            text-align: right;
+            font-size: 2rem;
+            min-height: 80px;
+            box-shadow: inset 0 0 5px var(--shadow);
+            overflow: auto;
+            white-space: nowrap;
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem;
+        }
+
+        .calc-btn {
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            background: var(--background);
+            color: var(--text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 3px 5px var(--shadow);
+            transition: transform 0.1s, box-shadow 0.3s;
+        }
+
+        .calc-btn:active {
+            transform: scale(0.95);
+        }
+
+        .operator {
+            background: var(--primary);
+            color: white;
+        }
+
+        .equals {
+            background: var(--success);
+            color: white;
+            grid-column: span 2;
+        }
+
+        .clear {
+            background: var(--accent);
+            color: white;
+        }
+
+        .calculator-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .calc-card {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px var(--shadow);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .calc-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+
+        .calc-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .calc-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .ad-container {
+            width: 100%;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 8px;
+            text-align: center;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px var(--shadow);
+            overflow: hidden;
+        }
+
+        .ad-container p {
+            color: var(--text);
+        }
+
+        .ad-sidebar {
+            width: 160px;
+            background: var(--light);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px var(--shadow);
+            overflow: hidden;
+        }
+
+        .social-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: auto;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        @media (max-width: 768px) {
+            .calculator-types {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .calc-buttons {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 0.5rem;
+            }
+            
+            .calc-btn {
+                padding: 0.8rem;
+                font-size: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+
+            .ad-sidebar {
+                width: 100%;
+                min-height: 250px;
+                margin: 1rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .calc-card {
+                padding: 1rem;
+            }
+            
+            .calc-display {
+                font-size: 1.5rem;
+                padding: 0.8rem;
+            }
+            
+            .calc-buttons {
+                gap: 0.4rem;
+            }
+            
+            .calc-btn {
+                padding: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ONLINE CALCULATOR</h1>
+        <p class="tagline">Your free all-in-one calculator solution</p>
+        <div class="theme-selector">
+            <div class="theme-btn theme-default" title="Default Theme" onclick="changeTheme('default')"></div>
+            <div class="theme-btn theme-dark-btn" title="Dark Theme" onclick="changeTheme('dark')"></div>
+            <div class="theme-btn theme-blue-btn" title="Blue Theme" onclick="changeTheme('blue')"></div>
+            <div class="theme-btn theme-green-btn" title="Green Theme" onclick="changeTheme('green')"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Hero Image -->
+        <svg class="hero-image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+            <rect width="600" height="400" rx="12" fill="#4361ee"/>
+            <rect x="50" y="50" width="500" height="300" rx="8" fill="#3a0ca3"/>
+            <rect x="75" y="80" width="450" height="50" rx="4" fill="#f8f9fa"/>
+            <circle cx="120" cy="220" r="25" fill="#f72585"/>
+            <circle cx="200" cy="220" r="25" fill="#4cc9f0"/>
+            <circle cx="280" cy="220" r="25" fill="#f72585"/>
+            <circle cx="360" cy="220" r="25" fill="#4cc9f0"/>
+            <circle cx="440" cy="220" r="25" fill="#f72585"/>
+            <circle cx="120" cy="280" r="25" fill="#4cc9f0"/>
+            <circle cx="200" cy="280" r="25" fill="#f72585"/>
+            <circle cx="280" cy="280" r="25" fill="#4cc9f0"/>
+            <circle cx="360" cy="280" r="25" fill="#f72585"/>
+            <circle cx="440" cy="280" r="25" fill="#4cc9f0"/>
+            <rect x="480" y="220" width="40" height="85" rx="4" fill="#4cc9f0"/>
+            <text x="300" y="35" text-anchor="middle" fill="#3a0ca3" font-size="20" font-weight="bold">ONLINE CALCULATOR</text>
+        </svg>
+
+        <!-- Calculator Section First -->
+        <div class="calculator-container">
+            <div class="calc-display" id="display">0</div>
+            <div class="calc-buttons">
+                <button class="calc-btn clear" onclick="clearDisplay()">C</button>
+                <button class="calc-btn operator" onclick="appendValue('(')">(</button>
+                <button class="calc-btn operator" onclick="appendValue(')')">)</button>
+                <button class="calc-btn operator" onclick="appendValue('/')">/</button>
+                
+                <button class="calc-btn" onclick="appendValue('7')">7</button>
+                <button class="calc-btn" onclick="appendValue('8')">8</button>
+                <button class="calc-btn" onclick="appendValue('9')">9</button>
+                <button class="calc-btn operator" onclick="appendValue('*')">×</button>
+                
+                <button class="calc-btn" onclick="appendValue('4')">4</button>
+                <button class="calc-btn" onclick="appendValue('5')">5</button>
+                <button class="calc-btn" onclick="appendValue('6')">6</button>
+                <button class="calc-btn operator" onclick="appendValue('-')">-</button>
+                
+                <button class="calc-btn" onclick="appendValue('1')">1</button>
+                <button class="calc-btn" onclick="appendValue('2')">2</button>
+                <button class="calc-btn" onclick="appendValue('3')">3</button>
+                <button class="calc-btn operator" onclick="appendValue('+')">+</button>
+                
+                <button class="calc-btn" onclick="appendValue('0')">0</button>
+                <button class="calc-btn" onclick="appendValue('.')">.</button>
+                <button class="calc-btn" onclick="backspace()">⌫</button>
+                <button class="calc-btn equals" onclick="calculate()">=</button>
+            </div>
+        </div>
+
+        <!-- Ad Placement 1: Native Banner -->
+        <div class="ad-container">
+            <script type="text/javascript">
+                atOptions = {
+                    'key' : 'f945dd2843070feebf7cc386a3903640',
+                    'format' : 'iframe',
+                    'height' : 50,
+                    'width' : 320,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/f945dd2843070feebf7cc386a3903640/invoke.js"></script>
+        </div>
+
+        <!-- Ad Placement 2: Native Banner -->
+        <div class="ad-container">
+            <script type="text/javascript">
+                atOptions = {
+                    'key' : '093989a1f51a3c013674a2eda3a044cd',
+                    'format' : 'iframe',
+                    'height' : 60,
+                    'width' : 468,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/093989a1f51a3c013674a2eda3a044cd/invoke.js"></script>
+        </div>
+
+        <!-- Sidebar Ad -->
+        <div class="ad-sidebar">
+            <script type='text/javascript' src='//pl27483449.profitableratecpm.com/f5/41/0a/f5410acce3a0b1dece7e82b528dd6484.js'></script>
+        </div>
+
+        <!-- Other Calculator Types Section -->
+        <h2 style="text-align: center; margin-bottom: 1.5rem; color: var(--primary);">Other Calculators</h2>
+        <div class="calculator-types">
+            <div class="calc-card" onclick="showCalculator('scientific')">
+                <i class="fas fa-square-root-alt"></i>
+                <h3>Scientific Calculator</h3>
+                <p>Advanced functions</p>
+            </div>
+            <div class="calc-card" onclick="showCalculator('percentage')">
+                <i class="fas fa-percent"></i>
+                <h3>Percentage Calculator</h3>
+                <p>Calculate percentages</p>
+            </div>
+            <div class="calc-card" onclick="showCalculator('currency')">
+                <i class="fas fa-dollar-sign"></i>
+                <h3>Currency Converter</h3>
+                <p>Convert currencies</p>
+            </div>
+            <div class="calc-card" onclick="showCalculator('unit')">
+                <i class="fas fa-ruler-combined"></i>
+                <h3>Unit Converter</h3>
+                <p>Convert units</p>
+            </div>
+        </div>
+
+        <!-- Ad Placement 3: Native Banner -->
+        <div class="ad-container">
+            <script type='text/javascript' src='//pl27483485.profitableratecpm.com/14/fc/56/14fc5616e4f300dcb2f2f5294708dbc1.js'></script>
+        </div>
+
+        <!-- Social Media Bar (only Pinterest icon remains) -->
+        <div class="social-bar">
+            <div class="social-btn"><i class="fab fa-pinterest"></i></div>
+        </div>
+
+        <!-- Ad Placement 4: Native Banner -->
+        <div class="ad-container">
+            <script type="text/javascript">
+                atOptions = {
+                    'key' : 'f945dd2843070feebf7cc386a3903640',
+                    'format' : 'iframe',
+                    'height' : 50,
+                    'width' : 320,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/f945dd2843070feebf7cc386a3903640/invoke.js"></script>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 ONLINE CALCULATOR. All rights reserved.</p>
+        <p>Free to use on GitHub Pages</p>
+    </footer>
+
+    <script>
+        // Theme changing functionality
+        function changeTheme(theme) {
+            document.body.classList.remove('theme-dark', 'theme-blue', 'theme-green');
+            if (theme !== 'default') {
+                document.body.classList.add('theme-' + theme);
+            }
+            
+            // Save theme preference to localStorage
+            localStorage.setItem('calculator-theme', theme);
+        }
+
+        // Load saved theme
+        window.addEventListener('DOMContentLoaded', (event) => {
+            const savedTheme = localStorage.getItem('calculator-theme');
+            if (savedTheme) {
+                changeTheme(savedTheme);
+            }
+        });
+
+        // Calculator functionality
+        let currentExpression = '';
+
+        function appendValue(value) {
+            if (currentExpression === '0' && value !== '.') {
+                currentExpression = '';
+            }
+            currentExpression += value;
+            updateDisplay();
+        }
+
+        function clearDisplay() {
+            currentExpression = '0';
+            updateDisplay();
+        }
+
+        function backspace() {
+            if (currentExpression.length > 1) {
+                currentExpression = currentExpression.slice(0, -1);
+            } else {
+                currentExpression = '0';
+            }
+            updateDisplay();
+        }
+
+        function calculate() {
+            try {
+                currentExpression = eval(currentExpression).toString();
+            } catch (error) {
+                currentExpression = 'Error';
+            }
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            const display = document.getElementById('display');
+            display.textContent = currentExpression;
+            
+            // Auto-scroll to the end for long expressions
+            display.scrollLeft = display.scrollWidth;
+        }
+
+        function showCalculator(type) {
+            alert(`Switching to ${type} calculator. This functionality would be expanded in a complete implementation.`);
+            // In a full implementation, this would switch calculator modes
+        }
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html>
